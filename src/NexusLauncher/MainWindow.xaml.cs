@@ -18,7 +18,7 @@ public partial class MainWindow : Window
     private UserSettings _settings = new();
     private bool _ready;
     private string? _releaseUrl;
-    private const string CurrentVersion = "0.1.0";
+    private const string CurrentVersion = "0.2.1";
     private static readonly HttpClient Http = new() { DefaultRequestHeaders = { { "User-Agent", "NexusLauncher" } } };
     private string DataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusLauncher", "games.json");
     private string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusLauncher", "settings.json");
@@ -85,4 +85,5 @@ public partial class MainWindow : Window
 }
 public class Game { public string Name{get;set;}="";public string Platform{get;set;}="Autre";public string Detail{get;set;}="";public string StatusLabel{get;set;}="";public string Mark{get;set;}="?";public string Artwork{get;set;}="";public string LaunchUri{get;set;}="";public bool Favorite{get;set;}public bool Installed{get;set;}public DateTime? LastPlayed{get;set;}[System.Text.Json.Serialization.JsonIgnore]public BitmapImage? Cover{get;set;} }
 public class UserSettings { public bool Animations{get;set;}=true;public bool LiquidGlass{get;set;}=true;public bool RecentFirst{get;set;}public string Accent{get;set;}="Lime"; }
+
 
